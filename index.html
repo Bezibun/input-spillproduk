@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spill Produk Cantik - Koleksi Pribadi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --soft-pink: #ffdae9;
+            --deep-pink: #f472b6;
+            --soft-blue: #e0f2fe;
+            --accent-blue: #60a5fa;
+        }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: radial-gradient(circle at top left, var(--soft-pink) 0%, #ffffff 50%, var(--soft-blue) 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .font-elegant {
+            font-family: 'Dancing Script', cursive;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 182, 193, 0.4);
+            box-shadow: 0 20px 40px rgba(244, 114, 182, 0.1);
+        }
+        .input-field {
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .input-field:focus {
+            border-color: var(--deep-pink);
+            box-shadow: 0 0 10px rgba(244, 114, 182, 0.2);
+            transform: scale(1.01);
+        }
+        .btn-fancy {
+            background: linear-gradient(135deg, #f472b6 0%, #60a5fa 100%);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .btn-fancy:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(244, 114, 182, 0.4);
+        }
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        @media (max-width: 640px) {
+            .glass-card {
+                border-radius: 2rem;
+            }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+    <div class="fixed top-[-10%] right-[-10%] w-64 h-64 bg-pink-200 rounded-full blur-3xl opacity-50"></div>
+    <div class="fixed bottom-[-10%] left-[-10%] w-64 h-64 bg-blue-100 rounded-full blur-3xl opacity-50"></div>
+
+    <div class="w-full max-w-lg relative z-10">
+        <div class="text-center mb-10">
+            <div class="relative inline-block mb-4">
+                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-lg floating border-2 border-pink-200">
+                    <i data-lucide="flower-2" class="text-pink-400 w-10 h-10"></i>
+                </div>
+                <div class="absolute -top-2 -right-2 bg-blue-400 text-white p-2 rounded-full shadow-md">
+                    <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
+                </div>
+            </div>
+            <h1 class="text-4xl font-elegant text-pink-500 mb-2 font-bold">Spill Produk Cantik</h1>
+            <p class="text-gray-500 italic">Catat setiap keindahan koleksimu ✨</p>
+        </div>
+
+        <div class="glass-card p-8 rounded-[2.5rem] relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-pink-300 via-blue-200 to-pink-300"></div>
+
+            <form id="productForm" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-pink-400 uppercase tracking-widest ml-1">ID Produk</label>
+                        <div class="relative">
+                            <i data-lucide="hash" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-pink-300"></i>
+                            <input type="text" id="productId" name="productId" required
+                                class="input-field w-full pl-12 pr-4 py-4 rounded-2xl outline-none text-gray-700 placeholder-pink-200"
+                                placeholder="Contoh: 001">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-pink-400 uppercase tracking-widest ml-1">Kategori</label>
+                        <div class="relative">
+                            <i data-lucide="star" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-pink-300"></i>
+                            <select id="category" name="category" required
+                                class="input-field w-full pl-12 pr-4 py-4 rounded-2xl outline-none text-gray-700 appearance-none cursor-pointer">
+                                <option value="" disabled selected>Pilih...</option>
+                                <option value="Hijab">Hijab 🎀</option>
+                                <option value="Abaya">Abaya ✨</option>
+                                <option value="Gamis">Gamis 🌸</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-xs font-bold text-pink-400 uppercase tracking-widest ml-1">Nama Produk</label>
+                    <div class="relative">
+                        <i data-lucide="shopping-bag" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-pink-300"></i>
+                        <input type="text" id="productName" name="productName" required
+                            class="input-field w-full pl-12 pr-4 py-4 rounded-2xl outline-none text-gray-700 placeholder-pink-200"
+                            placeholder="Tulis nama produk yang cantik...">
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-xs font-bold text-pink-400 uppercase tracking-widest ml-1">Link Spill</label>
+                    <div class="relative">
+                        <i data-lucide="external-link" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-pink-300"></i>
+                        <input type="url" id="productLink" name="productLink" required
+                            class="input-field w-full pl-12 pr-4 py-4 rounded-2xl outline-none text-gray-700 placeholder-pink-200"
+                            placeholder="https://shope.ee/koleksi-kamu">
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn"
+                    class="btn-fancy w-full py-5 text-white font-bold rounded-2xl flex items-center justify-center space-x-3 text-lg shadow-lg">
+                    <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    <span>Simpan Data Produk</span>
+                </button>
+            </form>
+        </div>
+
+        <div class="mt-8 flex justify-between items-center px-4">
+            <div class="flex space-x-2">
+                <div class="w-2 h-2 rounded-full bg-pink-400"></div>
+                <div class="w-2 h-2 rounded-full bg-blue-300"></div>
+                <div class="w-2 h-2 rounded-full bg-pink-200"></div>
+            </div>
+            <span class="text-xs text-gray-400 font-semibold uppercase tracking-tighter italic">Afifah</span>
+        </div>
+    </div>
+
+    <div id="overlay" class="hidden fixed inset-0 z-50 flex items-center justify-center p-6 bg-white/60 backdrop-blur-md">
+        <div class="bg-white rounded-[3rem] p-10 shadow-2xl max-w-sm w-full text-center border-4 border-pink-100">
+            <div class="w-24 h-24 bg-pink-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i data-lucide="check-circle" class="text-pink-400 w-16 h-16"></i>
+            </div>
+            <h2 id="modalTitle" class="text-2xl font-elegant text-pink-500 font-bold mb-3">Terima Kasih, Cantik!</h2>
+            <p id="modalMsg" class="text-gray-500 text-sm mb-8 leading-relaxed">Produk kamu sudah berhasil disimpan ke dalam catatan spreadsheet.</p>
+            <button onclick="hideOverlay()" class="w-full py-4 bg-blue-400 text-white rounded-2xl font-bold hover:bg-blue-500 transition-colors">
+                Oke, Mengerti!
+            </button>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        /** * PASTE URL WEB APP APPS SCRIPT KAMU DI SINI 
+         * Contoh: https://script.google.com/macros/s/AKfycbz.../exec
+         */
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzDnUHV4g0VY1JhmC-V7jG-la5YFvxrJXOSnas0qfF05aq3EvtCaQ2zJmbaF9iEt11v/exec'; 
+
+        const form = document.getElementById('productForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const overlay = document.getElementById('overlay');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMsg = document.getElementById('modalMsg');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!SCRIPT_URL) {
+                alert("Ups! Kamu belum memasukkan SCRIPT_URL di dalam kode.");
+                return;
+            }
+
+            submitBtn.disabled = true;
+            const originalContent = submitBtn.innerHTML;
+            submitBtn.innerHTML = `<i data-lucide="loader-2" class="w-6 h-6 animate-spin"></i><span>Sedang Menyimpan...</span>`;
+            lucide.createIcons();
+
+            const formData = new FormData(form);
+            formData.append('timestamp', new Date().toLocaleString('id-ID'));
+
+            // Mengirim data ke Google Sheets
+            try {
+                // Kita gunakan mode 'no-cors' jika mengalami masalah CORS, 
+                // tapi data akan tetap masuk ke spreadsheet.
+                await fetch(SCRIPT_URL, { 
+                    method: 'POST', 
+                    body: formData,
+                    mode: 'no-cors'
+                });
+                
+                // Menampilkan Modal Sukses
+                modalTitle.innerText = "Terima Kasih, Cantik!";
+                modalMsg.innerText = "Produk kamu sudah berhasil disimpan ke dalam catatan spreadsheet.";
+                overlay.classList.remove('hidden');
+                form.reset();
+
+            } catch (error) {
+                console.error('Error!', error.message);
+                modalTitle.innerText = "Aduh, Maaf!";
+                modalMsg.innerText = "Terjadi kesalahan saat menyimpan data. Coba cek koneksi atau SCRIPT_URL kamu ya.";
+                overlay.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalContent;
+                lucide.createIcons();
+            }
+        });
+
+        function hideOverlay() {
+            overlay.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
